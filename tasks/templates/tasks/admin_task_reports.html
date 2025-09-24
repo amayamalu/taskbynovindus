@@ -1,0 +1,11 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h1>Completed Task Reports</h1>
+<ul>{% for t in tasks %}
+  <li>
+    <strong>{{ t.title }}</strong> ({{ t.assigned_to.username }})<br/>
+    Hours: {{ t.worked_hours }}<br/>
+    Report: <pre>{{ t.completion_report }}</pre>
+  </li>
+{% endfor %}</ul>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h1>Admin Panel</h1>
+<p>SuperAdmin: {{ is_superadmin }}</p>
+<h2>Users</h2>
+<ul>{% for u in users %}<li>{{ u.username }} - staff: {{ u.is_staff }} - super: {{ u.is_superuser }}</li>{% endfor %}</ul>
+<h2>Tasks</h2>
+<ul>{% for t in tasks %}<li>{{ t.title }} - {{ t.assigned_to.username }} - {{ t.status }}</li>{% endfor %}</ul>
+{% endblock %}
